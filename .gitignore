@@ -1,0 +1,12 @@
+/node_modules
+/.next/
+/out/
+/build
+/coverage
+.vercel
+*.tsbuildinfo
+*.pem
+.DS_Store
+npm-debug.log*
+.env*
+!.env.example
