@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Kharcha design tokens
+   Primary: jade. Accent: marigold. Neutrals: warm stone.
+   Dark theme is designed separately (warm near-black, brighter jade),
+   not an inversion of light.
+------------------------------------------------------------------- */
+:root {
+  --bg: #f6f5f1;
+  --bg-elev: #fbfaf7;
+  --surface: #ffffff;
+  --surface-2: #f1efe9;
+  --surface-3: #e9e6de;
+  --line: #e3dfd5;
+  --line-strong: #d3cec1;
+  --ink: #161a18;
+  --ink-2: #3c423e;
+  --muted: #5c625d; /* 5.9:1 on --bg */
+  --faint: #8b908a;
+
+  --primary: #0e7c66; /* 5.0:1 on white */
+  --primary-ink: #ffffff;
+  --primary-soft: #e3f1ec;
+  --primary-strong: #0a5f4e;
+  --accent: #f2a93b;
+  --accent-ink: #2b1d05;
+  --accent-soft: #fcefd9;
+
+  --up: #1b7f45;
+  --down: #b9402a;
+  --warn: #a8670b;
+  --up-soft: #e3f2e8;
+  --down-soft: #f8e6e1;
+  --warn-soft: #fbf0dc;
+
+  --hero: #0e7c66;
+  --hero-ink: #ffffff;
+  --ring: #0e7c66;
+  --shadow-sm: 0 1px 2px rgb(22 26 24 / 0.04), 0 1px 1px rgb(22 26 24 / 0.03);
+  --shadow-md: 0 8px 24px -12px rgb(22 26 24 / 0.18), 0 2px 6px -2px rgb(22 26 24 / 0.06);
+  --shadow-lg: 0 24px 64px -24px rgb(22 26 24 / 0.32), 0 6px 18px -8px rgb(22 26 24 / 0.12);
+  --grain-opacity: 0.035;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d0f0e;
+  --bg-elev: #111413;
+  --surface: #151917;
+  --surface-2: #1b201d;
+  --surface-3: #232925;
+  --line: #262c28;
+  --line-strong: #343b36;
+  --ink: #eceee9;
+  --ink-2: #c7ccc6;
+  --muted: #9aa29c; /* 7.4:1 on --bg */
+  --faint: #6c746e;
+
+  --primary: #3cc8a3;
+  --primary-ink: #04140f;
+  --primary-soft: #12302a;
+  --primary-strong: #6fdcbe;
+  --accent: #f5b451;
+  --accent-ink: #231703;
+  --accent-soft: #33260f;
+
+  --up: #4fcf86;
+  --down: #f07a62;
+  --warn: #f0b54a;
+  --up-soft: #12291c;
+  --down-soft: #331814;
+  --warn-soft: #2f2410;
+
+  --hero: #123a31;
+  --hero-ink: #e6f5ef;
+  --ring: #3cc8a3;
+  --shadow-sm: 0 1px 0 rgb(255 255 255 / 0.02) inset;
+  --shadow-md: 0 10px 30px -14px rgb(0 0 0 / 0.7);
+  --shadow-lg: 0 30px 80px -24px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.03);
+  --grain-opacity: 0.05;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-hero: var(--hero);
+  --color-hero-ink: var(--hero-ink);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-strong: var(--primary-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-warn: var(--warn);
+  --color-up-soft: var(--up-soft);
+  --color-down-soft: var(--down-soft);
+  --color-warn-soft: var(--warn-soft);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 28%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 96, "SOFT" 30, "WONK" 0;
+    letter-spacing: -0.02em;
+  }
+  .display-sm {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 36, "SOFT" 30, "WONK" 0;
+    letter-spacing: -0.01em;
+  }
+  .hairline {
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-2);
+    border-radius: 8px;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--surface) 70%, transparent), transparent);
+    animation: shimmer 1.4s var(--ease-out-soft) infinite;
+  }
+  .grain::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* theme switch: cross-fade colours only for the duration of the toggle */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms cubic-bezier(0.22, 1, 0.36, 1), fill 220ms, stroke 220ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+  html.theme-transition * {
+    transition: none !important;
+  }
+}
+
+/* cmdk */
+[cmdk-item][data-selected="true"] {
+  background: var(--surface-2);
+}
+[cmdk-group-heading] {
+  padding: 8px 12px 4px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
